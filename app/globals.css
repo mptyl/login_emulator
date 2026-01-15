@@ -2,26 +2,126 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Light theme - matching Elysia's color system */
+    --background: 0 0% 100%;
+    --background-alt: 0 0% 96%;
+    --foreground: 0 0% 9%;
+    --foreground-alt: 0 0% 20%;
+    
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    
+    --secondary: 0 0% 50%;
+    --secondary-foreground: 0 0% 9%;
+    
+    --accent: 151 46% 51%;
+    --accent-foreground: 0 0% 98%;
+    
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    
+    --destructive: 353 49% 44%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 151 46% 51%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark theme - Elysia's primary theme */
+    --background: 0 0% 9%;
+    --background-alt: 0 0% 14%;
+    --foreground: 0 0% 95%;
+    --foreground-alt: 0 0% 80%;
+    
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 9%;
+    
+    --secondary: 0 0% 50%;
+    --secondary-foreground: 0 0% 95%;
+    
+    --accent: 151 46% 51%;
+    --accent-foreground: 0 0% 9%;
+    
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 60%;
+    
+    --destructive: 353 49% 44%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 151 46% 51%;
+    
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Elysia-style scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary/35 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary/50;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+@layer components {
+  .btn {
+    @apply flex items-center cursor-pointer gap-2 hover:bg-muted hover:text-accent hover:scale-105 active:scale-95 transition-all duration-300 p-3 rounded-lg;
+  }
+  
+  .btn-round {
+    @apply flex items-center cursor-pointer justify-center gap-2 hover:bg-muted hover:text-accent hover:scale-105 active:scale-95 transition-all duration-300 p-2 rounded-full;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
 }
